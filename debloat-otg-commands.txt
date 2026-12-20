@@ -1,0 +1,82 @@
+# Realme Narzo 30A (RMX3171) - ADB OTG / Termux Commands (NO "adb shell" prefix)
+# Copy & paste these inside ADB OTG (without PC) or Termux (su for root).
+# Keeps ALL Google apps and critical system services intact.
+
+# --- 1. Block OTA Updates Completely ---
+pm uninstall -k --user 0 com.oppo.ota
+pm uninstall -k --user 0 com.coloros.sau
+pm uninstall -k --user 0 com.oppo.otaui
+pm uninstall -k --user 0 com.nearme.romupdate
+am force-stop com.coloros.sauhelper
+pm suspend --user 0 com.coloros.sauhelper
+
+# --- 2. Realme / HeyTap Bloat, Telemetry & Ads ---
+pm uninstall -k --user 0 com.coloros.phonemanager
+pm uninstall -k --user 0 com.heytap.usercenter
+pm uninstall -k --user 0 com.heytap.colorfulengine
+pm uninstall -k --user 0 com.heytap.pictorial
+pm uninstall -k --user 0 com.heytap.habit.analysis
+pm uninstall -k --user 0 com.heytap.openid
+pm uninstall -k --user 0 com.heytap.browser
+pm uninstall -k --user 0 com.heytap.cloud
+pm uninstall -k --user 0 com.nearme.statistics.rom
+pm uninstall -k --user 0 com.nearme.atlas
+pm uninstall -k --user 0 com.realme.securitycheck
+
+# --- 3. Protected Apps (Suspend / Disable) ---
+am force-stop com.heytap.themestore
+pm disable-user --user 0 com.heytap.themestore
+pm suspend --user 0 com.heytap.themestore
+am force-stop com.coloros.lockassistant
+pm suspend --user 0 com.coloros.lockassistant
+
+# --- 4. Debug / Logging / Diagnostics ---
+pm uninstall -k --user 0 com.oppo.logkit
+pm uninstall -k --user 0 com.oppo.qualityprotect
+pm uninstall -k --user 0 com.oppo.oppopowermonitor
+pm uninstall -k --user 0 com.oppo.resmonitor
+pm uninstall -k --user 0 com.oppo.postmanservice
+pm uninstall -k --user 0 com.oppo.rftoolkit
+pm uninstall -k --user 0 com.oppo.lfeh
+pm uninstall -k --user 0 com.debug.loggerui
+
+# --- 5. Facebook Stubs & Partner Auto-Installs ---
+pm uninstall -k --user 0 com.facebook.system
+pm uninstall -k --user 0 com.facebook.appmanager
+pm uninstall -k --user 0 com.facebook.services
+pm uninstall -k --user 0 android.autoinstalls.config.oppo
+pm uninstall -k --user 0 com.android.email.partnerprovider
+pm uninstall -k --user 0 com.android.providers.partnerbookmarks
+pm uninstall -k --user 0 com.android.bookmarkprovider
+pm uninstall -k --user 0 com.oppo.partnerbrowsercustomizations
+
+# --- 6. Non-Essential ColorOS / Oppo / Stock Apps ---
+pm uninstall -k --user 0 com.coloros.gamespace
+pm uninstall -k --user 0 com.coloros.healthcheck
+pm uninstall -k --user 0 com.coloros.healthservice
+pm uninstall -k --user 0 com.oppoex.afterservice
+pm uninstall -k --user 0 com.oppo.operationManual
+pm uninstall -k --user 0 com.coloros.backuprestore
+pm uninstall -k --user 0 com.coloros.backuprestore.remoteservice
+pm uninstall -k --user 0 com.coloros.wifibackuprestore
+pm uninstall -k --user 0 com.coloros.weather2
+pm uninstall -k --user 0 com.coloros.weather.service
+pm uninstall -k --user 0 com.coloros.widget.smallweather
+pm uninstall -k --user 0 com.coloros.floatassistant
+pm uninstall -k --user 0 com.coloros.smartsidebar
+pm uninstall -k --user 0 com.coloros.focusmode
+pm uninstall -k --user 0 com.coloros.ocrscanner
+pm uninstall -k --user 0 com.coloros.ocrservice
+pm uninstall -k --user 0 com.coloros.ocs.opencapabilityservice
+pm uninstall -k --user 0 com.coloros.securepay
+pm uninstall -k --user 0 com.coloros.deepthinker
+pm uninstall -k --user 0 com.coloros.oppomultiapp
+pm uninstall -k --user 0 com.coloros.oshare
+pm uninstall -k --user 0 com.coloros.compass2
+pm uninstall -k --user 0 com.coloros.video
+pm uninstall -k --user 0 com.coloros.activation
+pm uninstall -k --user 0 com.oppo.quicksearchbox
+pm uninstall -k --user 0 com.oppo.music
+pm uninstall -k --user 0 com.coloros.encryption
+pm uninstall -k --user 0 com.android.fmradio
+pm uninstall -k --user 0 com.android.wallpaper.livepicker
