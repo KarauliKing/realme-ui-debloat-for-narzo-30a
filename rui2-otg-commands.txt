@@ -1,0 +1,90 @@
+# Realme Narzo 30A (RMX3171) - Realme UI 2.0 (Android 11) ADB OTG / Termux Commands
+# NO "adb shell" prefix — paste directly in ADB OTG or Termux (su for root).
+# Verified across clean reboot with 0 crashes.
+# Keeps com.heytap.appplatform & com.coloros.weather.service (required by SystemUI on RUI 2.0!).
+
+# --- 1. Block OTA Updates ---
+pm uninstall -k --user 0 com.oppo.ota
+pm uninstall -k --user 0 com.coloros.sau
+pm uninstall -k --user 0 com.nearme.romupdate
+am force-stop com.coloros.sauhelper
+pm suspend --user 0 com.coloros.sauhelper
+
+# --- 2. Realme / HeyTap / Oplus Bloat & Telemetry ---
+pm uninstall -k --user 0 com.coloros.phonemanager
+pm uninstall -k --user 0 com.heytap.music
+pm uninstall -k --user 0 com.heytap.cast
+pm uninstall -k --user 0 com.heytap.datamigration
+pm uninstall -k --user 0 com.heytap.openid
+pm uninstall -k --user 0 com.nearme.statistics.rom
+pm uninstall -k --user 0 com.oplus.crashbox
+pm uninstall -k --user 0 com.oplus.onetrace
+pm uninstall -k --user 0 com.oplus.postmanservice
+pm uninstall -k --user 0 com.daemon.shelper
+pm uninstall -k --user 0 com.coloros.logkit
+pm uninstall -k --user 0 com.debug.loggerui
+pm uninstall -k --user 0 com.oppo.oppopowermonitor
+pm uninstall -k --user 0 com.oppo.lfeh
+pm uninstall -k --user 0 com.coloros.healthcheck
+pm uninstall -k --user 0 com.coloros.healthservice
+pm uninstall -k --user 0 com.oppoex.afterservice
+pm uninstall -k --user 0 com.oppo.operationManual
+pm uninstall -k --user 0 com.realme.wellbeing
+pm uninstall -k --user 0 com.realme.movieshot
+
+# --- 3. Protected Apps (Suspend) ---
+am force-stop com.coloros.lockassistant
+pm suspend --user 0 com.coloros.lockassistant
+
+# --- 4. Facebook Stubs, Partner Auto-Installs & Junk ---
+pm uninstall -k --user 0 com.facebook.appmanager
+pm uninstall -k --user 0 com.facebook.services
+pm uninstall -k --user 0 com.facebook.system
+pm uninstall -k --user 0 android.autoinstalls.config.oppo
+pm uninstall -k --user 0 com.android.email.partnerprovider
+pm uninstall -k --user 0 com.android.providers.partnerbookmarks
+pm uninstall -k --user 0 com.android.bookmarkprovider
+pm uninstall -k --user 0 com.android.egg
+pm uninstall -k --user 0 com.android.traceur
+
+# --- 5. Non-Essential ColorOS / Oppo Apps ---
+pm uninstall -k --user 0 com.coloros.activation
+pm uninstall -k --user 0 com.coloros.childrenspace
+pm uninstall -k --user 0 com.coloros.compass2
+pm uninstall -k --user 0 com.coloros.deepthinker
+pm uninstall -k --user 0 com.coloros.encryption
+pm uninstall -k --user 0 com.coloros.floatassistant
+pm uninstall -k --user 0 com.coloros.focusmode
+pm uninstall -k --user 0 com.coloros.gamespace
+pm uninstall -k --user 0 com.coloros.karaoke
+pm uninstall -k --user 0 com.coloros.ocs.opencapabilityservice
+pm uninstall -k --user 0 com.coloros.oppomultiapp
+pm uninstall -k --user 0 com.coloros.oshare
+pm uninstall -k --user 0 com.coloros.securepay
+pm uninstall -k --user 0 com.coloros.smartsidebar
+pm uninstall -k --user 0 com.coloros.video
+pm uninstall -k --user 0 com.coloros.weather2
+pm uninstall -k --user 0 com.coloros.wifibackuprestore
+pm uninstall -k --user 0 com.oppo.quicksearchbox
+pm uninstall -k --user 0 com.android.wallpaper.livepicker
+
+# --- 6. Minimal Google (Optional — remove lines for apps you want to keep) ---
+pm uninstall -k --user 0 com.google.android.apps.googleassistant
+pm uninstall -k --user 0 com.google.android.apps.wellbeing
+pm uninstall -k --user 0 com.google.android.projection.gearhead
+pm uninstall -k --user 0 com.google.android.apps.walletnfcrel
+pm uninstall -k --user 0 com.google.android.googlequicksearchbox
+pm uninstall -k --user 0 com.google.ar.core
+pm uninstall -k --user 0 com.google.ar.lens
+pm uninstall -k --user 0 com.google.android.marvin.talkback
+pm uninstall -k --user 0 com.google.android.feedback
+pm uninstall -k --user 0 com.google.android.gms.location.history
+pm uninstall -k --user 0 com.google.android.printservice.recommendation
+pm uninstall -k --user 0 com.google.android.apps.work.oobconfig
+pm uninstall -k --user 0 com.google.android.apps.nbu.files
+pm uninstall -k --user 0 com.google.android.apps.restore
+pm uninstall -k --user 0 com.google.android.apps.setupwizard.searchselector
+pm uninstall -k --user 0 com.google.android.calendar
+pm uninstall -k --user 0 com.google.android.keep
+pm uninstall -k --user 0 com.google.android.apps.maps
+pm uninstall -k --user 0 com.google.android.ims
