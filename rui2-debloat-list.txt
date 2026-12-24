@@ -1,0 +1,63 @@
+# Realme Narzo 30A (RMX3171) - Realme UI 2.0 (Android 11 / C.07) Safe Debloat List
+# Verified across clean reboot with 0 crashes.
+# CRITICAL: Do NOT remove com.heytap.appplatform or com.coloros.weather.service on RUI 2.0
+#           (both cause SystemUI/TelecomService bootloop!).
+
+# --- 1. OTA & System Update Blockers ---
+com.oppo.ota
+com.coloros.sau
+com.nearme.romupdate
+
+# --- 2. Realme / HeyTap / Oplus Bloat & Telemetry ---
+com.coloros.phonemanager
+com.heytap.music
+com.heytap.cast
+com.heytap.datamigration
+com.heytap.openid
+com.nearme.statistics.rom
+com.oplus.crashbox
+com.oplus.onetrace
+com.oplus.postmanservice
+com.daemon.shelper
+com.coloros.logkit
+com.debug.loggerui
+com.oppo.oppopowermonitor
+com.oppo.lfeh
+com.coloros.healthcheck
+com.coloros.healthservice
+com.oppoex.afterservice
+com.oppo.operationManual
+com.realme.wellbeing
+com.realme.movieshot
+
+# --- 3. Facebook Stubs, Partner Auto-Installs & Junk ---
+com.facebook.appmanager
+com.facebook.services
+com.facebook.system
+android.autoinstalls.config.oppo
+com.android.email.partnerprovider
+com.android.providers.partnerbookmarks
+com.android.bookmarkprovider
+com.android.egg
+com.android.traceur
+
+# --- 4. Non-Essential ColorOS / Oppo Apps ---
+com.coloros.activation
+com.coloros.childrenspace
+com.coloros.compass2
+com.coloros.deepthinker
+com.coloros.encryption
+com.coloros.floatassistant
+com.coloros.focusmode
+com.coloros.gamespace
+com.coloros.karaoke
+com.coloros.ocs.opencapabilityservice
+com.coloros.oppomultiapp
+com.coloros.oshare
+com.coloros.securepay
+com.coloros.smartsidebar
+com.coloros.video
+com.coloros.weather2
+com.coloros.wifibackuprestore
+com.oppo.quicksearchbox
+com.android.wallpaper.livepicker
